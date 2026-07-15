@@ -1,0 +1,10 @@
+[project]
+name = "pvars-cli"
+version = "0.1.0"
+description = "Scan prompt files for declared and referenced variables."
+authors = [{ name = "Maya Hayes" }]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+pvars = "pvars.cli:main"
