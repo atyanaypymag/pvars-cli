@@ -78,6 +78,16 @@ Use $topic.
 ''', encoding='utf-8')
             self.assertEqual(main([str(path), '--strict', '--quiet']), 1)
 
+    def test_strict_fails_on_unknown(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'prompt.md'
+            path.write_text('''---
+vars: topic
+---
+Use $topic and $extra.
+''', encoding='utf-8')
+            self.assertEqual(main([str(path), '--strict', '--quiet']), 1)
+
     def test_strict_passes_when_clean(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'prompt.md'
